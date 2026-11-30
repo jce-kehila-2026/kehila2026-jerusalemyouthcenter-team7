@@ -1,4 +1,8 @@
-import { confirmOtp, sendOtp } from "@/src/firebase/phoneAuth";
+import {
+  PHONE_AUTH_UNAVAILABLE,
+  confirmOtp,
+  sendOtp,
+} from "@/src/firebase/phoneAuth";
 import { isValidPhone, toE164 } from "@/src/utils/validation";
 import type { FirebaseAuthTypes } from "@react-native-firebase/auth";
 import React, { useRef, useState } from "react";
@@ -32,6 +36,7 @@ type Props = {
 
 function friendlyAuthError(e: any): string {
   const code: string = e?.code ?? "";
+  if (code === PHONE_AUTH_UNAVAILABLE) return e.message;
   if (code === "auth/invalid-phone-number")
     return "The phone number is invalid. Check the number and try again.";
   if (code === "auth/too-many-requests")
